@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { CATEGORIES } from "@/lib/categories";
+import type { Category } from "@/lib/categories";
 
-export default function CategoryTabs({ active }: { active?: string }) {
-  const tabs = [{ slug: "", name: "All" }, ...CATEGORIES];
+export default function CategoryTabs({ active, categories }: { active?: string; categories: Category[] }) {
+  const tabs = [{ slug: "", name: "All" }, ...categories];
   return (
     <nav aria-label="Categories" className="flex gap-1 overflow-x-auto border-b border-line px-6 py-3 md:px-12">
       {tabs.map((t) => {

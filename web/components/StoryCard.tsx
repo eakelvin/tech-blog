@@ -1,8 +1,10 @@
-import { CATEGORIES } from "@/lib/categories";
+import type { Category } from "@/lib/categories";
 import { timeAgo, type Story } from "@/lib/stories";
 
-export default function StoryCard({ story }: { story: Story }) {
-  const tags = story.categories.map((slug) => CATEGORIES.find((c) => c.slug === slug)!.name);
+export default function StoryCard({ story, categories }: { story: Story; categories: Category[] }) {
+  const tags = story.categories
+    .map((slug) => categories.find((c) => c.slug === slug)?.name)
+    .filter((name): name is string => Boolean(name));
   return (
     <article className="flex flex-col gap-2.5 rounded-[10px] border border-line bg-white px-6 py-5">
       <div className="flex flex-wrap items-center gap-2">

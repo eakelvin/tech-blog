@@ -1,22 +1,10 @@
-import { CATEGORIES, type CategorySlug } from "./categories";
-
-export type Story = {
-  id: string;
-  title: string;
-  summary: string;
-  source: string;
-  url: string;
-  minutesAgo: number;
-  categories: CategorySlug[]; // a story can live in several categories
-  verified: boolean; // true = confirmed by an official source or feed
-};
-
-const API_URL = process.env.API_URL ?? "http://localhost:4000";
+import { Story } from "./types";
+const API_URL = process.env.API_URL;
 
 // The only place the site gets its data.
 export async function getStories(category?: string): Promise<Story[]> {
   const url = new URL("/api/stories", API_URL);
-  if (category && CATEGORIES.some((c) => c.slug === category)) {
+  if (category) {
     url.searchParams.set("category", category);
   }
 
