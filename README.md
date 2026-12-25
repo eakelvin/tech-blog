@@ -1,18 +1,40 @@
 # AI & tech news blog
 
-Two independent folders. Each one runs and exports on its own.
+Two folders. The site reads stories and categories from the API.
 
-- `web/` Next.js site. Loads stories and categories from the api through `web/lib/stories.ts` and `web/lib/categories.ts`.
-- `api/` Node + TypeScript server with fake data at `/api/stories` and `/api/categories`.
+- `web/` Next.js site. `getStories()` and `getCategories()` call the API.
+- `api/` Node + TypeScript server. Sample data is served at `/api/stories` and `/api/categories`.
 
-Run the site:
+The API still uses sample stories. Neon and live sources are not connected yet.
 
-    cd web && npm install && npm run dev      # http://localhost:3000
+## Setup
 
-Run the api:
+Install [pnpm](https://pnpm.io/), then:
 
-    cd api && npm install && npm run dev      # http://localhost:4000/api/stories
+```bash
+cd api && pnpm install && cp .env.example .env
+cd ../web && pnpm install && cp .env.example .env.local
+```
 
-`getStories()` in `web/lib/stories.ts` is the one place the site gets its data.
-When the api talks to Neon, that function keeps calling the api and nothing else on the site needs to change.
+## Run
 
+Start the API first:
+
+```bash
+cd api && pnpm run dev      # http://localhost:4000/api/stories
+```
+
+Then the site:
+
+```bash
+cd web && pnpm run dev      # http://localhost:3000
+```
+
+`API_URL` in `web/.env.local` must point at the running API.
+
+## Production build
+
+```bash
+cd api && pnpm run build && pnpm start
+cd web && pnpm run build && pnpm start
+```

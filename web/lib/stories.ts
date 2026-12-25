@@ -1,18 +1,11 @@
-import { Story } from "./types";
-const API_URL = process.env.API_URL;
+import { apiGet } from "./api";
+import type { Story } from "./types";
 
-// The only place the site gets its data.
+export type { Story };
+
+// The only place the site gets its stories.
 export async function getStories(category?: string): Promise<Story[]> {
-  const url = new URL("/api/stories", API_URL);
-  if (category) {
-    url.searchParams.set("category", category);
-  }
-
-  const res = await fetch(url, { cache: "no-store" });
-  if (!res.ok) {
-    throw new Error(`Failed to fetch stories from the api (${res.status}).`);
-  }
-  return res.json() as Promise<Story[]>;
+  return apiGet<Story[]>("/api/stories", category ? { category } : undefined);
 }
 
 export function timeAgo(m: number): string {

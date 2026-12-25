@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Category } from "@/lib/categories";
+import type { Category } from "@/lib/types";
 
 export default function CategoryTabs({ active, categories }: { active?: string; categories: Category[] }) {
   const tabs = [{ slug: "", name: "All" }, ...categories];

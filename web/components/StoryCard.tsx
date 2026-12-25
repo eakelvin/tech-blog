@@ -1,5 +1,5 @@
-import type { Category } from "@/lib/categories";
-import { timeAgo, type Story } from "@/lib/stories";
+import { timeAgo } from "@/lib/stories";
+import type { Category, Story } from "@/lib/types";
 
 export default function StoryCard({ story, categories }: { story: Story; categories: Category[] }) {
   const tags = story.categories
@@ -24,7 +24,9 @@ export default function StoryCard({ story, categories }: { story: Story; categor
       <p className="max-w-prose text-[15px] leading-relaxed text-soft">{story.summary}</p>
       <div className="flex items-center justify-between text-[13px] text-mute">
         <span>{story.source} · {timeAgo(story.minutesAgo)}</span>
-        <a href={story.url} className="font-semibold">Read at source</a>
+        <a href={story.url} className="font-semibold" rel="noopener noreferrer">
+          Read at source
+        </a>
       </div>
     </article>
   );
