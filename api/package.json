@@ -1,0 +1,20 @@
+{
+  "name": "ai-news-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "dependencies": {
+    "@types/express": "^5.0.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  }
+}
