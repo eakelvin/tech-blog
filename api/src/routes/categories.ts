@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { CATEGORIES } from "../db/stories.js";
+import { listCategories } from "../db/stories.js";
 
 export const categoriesRouter = Router();
 
-categoriesRouter.get("/", (_req, res) => {
-  res.json(CATEGORIES);
+categoriesRouter.get("/", async (_req, res) => {
+  res.json(await listCategories());
 });
